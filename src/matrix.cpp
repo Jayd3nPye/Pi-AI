@@ -28,6 +28,29 @@ double Matrix::multiplyRowByCol(const Matrix& other, size_t row, size_t col) con
 // Public Functions
 // ----------------
 
+// Constructor by nested initializer lists
+Matrix::Matrix(std::initializer_list<std::initializer_list<double>> init) {
+    if (init.size() <= 0 || init.begin()->size() <= 0) {
+        throw std::invalid_argument("Matrix dimensions must be greater than 0.");
+    }
+
+    rows_ = init.size();
+    cols_ = init.begin()->size();
+
+    // Reserves space for rows_ * cols_ doubles by pre-allocating the memory
+    data_.reserve(rows_ * cols_);
+
+    for (const std::initializer_list<double>& row : init) {
+        if (row.size() != cols_) {
+            throw std::invalid_argument("All rows must have the same number of columns");
+        }
+
+        for (double val : row) {
+            data_.push_back(val);
+        }
+    }
+}
+
 // Matrix addition
 Matrix Matrix::operator+(const Matrix& other) const {
     if (rows_ != other.rows_ || cols_ != other.cols_) {

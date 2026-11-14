@@ -27,6 +27,10 @@ public:
         }
     }
 
+    // Constructor by nested initializer lists
+    // e.g {{1, 0}, {0, 1}} creates the matrix [ 1, 0; 0, 1]
+    Matrix(std::initializer_list<std::initializer_list<double>> init);
+
     // 2. Accessors & Indexing (Short inline methods can stay in the header)
     // Mutable version: allows m(0, 1) = 5.0;
     double& operator()(size_t r, size_t c) { 

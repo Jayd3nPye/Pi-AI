@@ -48,5 +48,11 @@ int main() {
     std::cout << "Matrix Multiplication of: " << row_vector_1x3 << "\n\n  by  \n\n" << matrix_3x1 << "\n";
     std::cout << "Results in: " << row_vector_1x3 * matrix_3x1 << "\n"; 
 
+
+    Matrix matrix_4x4 = {{1, 2, 3, 4}, {5, 6, 7, 8}, {9, 10, 11, 12}, {13, 14, 15, 16}};
+    std::cout << "Nested Initializer Lists: " << matrix_4x4 << "\n";
+
+
+
     return 0;
 }
