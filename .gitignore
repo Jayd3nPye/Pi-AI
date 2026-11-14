@@ -1,220 +1,251 @@
-# Byte-compiled / optimized / DLL files
-__pycache__/
-*.py[codz]
-*$py.class
+=============================================================================
 
-# C extensions
+C++ Build Artifacts & Compilers
+
+=============================================================================
+
+Object files
+
+*.o
+*.ko
+*.obj
+*.elf
+
+Precompiled Headers
+
+*.gch
+*.pch
+
+Libraries (Static & Dynamic)
+
+*.lib
+*.a
+*.la
+*.lo
+*.dll
 *.so
+.so.
+*.dylib
 
-# Distribution / packaging
-.Python
+Executables & Debug Symbols
+
+*.exe
+*.out
+*.app
+.i86
+*.x86_64
+*.hex
+*.dSYM/
+*.su
+*.idb
+*.pdb
+
+Linker & Map files
+
+*.ilk
+*.map
+*.exp
+
+=============================================================================
+
+Build Systems & Package Managers (CMake, Bazel, Ninja, Conan, vcpkg)
+
+=============================================================================
+
+Standard build directories
+
 build/
-develop-eggs/
-dist/
-downloads/
-eggs/
-.eggs/
+build-/
+out/
+bin/
 lib/
-lib64/
-parts/
-sdist/
-var/
-wheels/
-share/python-wheels/
-*.egg-info/
-.installed.cfg
-*.egg
-MANIFEST
+dist/
+cmake-build-/
+_deps/
 
-# PyInstaller
-#   Usually these files are written by a python script from a template
-#   before PyInstaller builds the exe, so as to inject date/other infos into it.
-*.manifest
-*.spec
+CMake generated files
 
-# Installer logs
-pip-log.txt
-pip-delete-this-directory.txt
+CMakeCache.txt
+CMakeFiles/
+CMakeScripts/
+cmake_install.cmake
+install_manifest.txt
+compile_commands.json
+CTestTestfile.cmake
 
-# Unit test / coverage reports
-htmlcov/
-.tox/
-.nox/
-.coverage
-.coverage.*
-.cache
-nosetests.xml
-coverage.xml
-*.cover
-*.py.cover
-*.lcov
-.hypothesis/
-.pytest_cache/
-cover/
+Ninja
 
-# Translations
-*.mo
-*.pot
+.ninja_deps
+.ninja_log
+build.ninja
 
-# Django stuff:
-*.log
-local_settings.py
-db.sqlite3
-db.sqlite3-journal
+Bazel (Common in TensorFlow / C++ ML frameworks)
 
-# Flask stuff:
-instance/
-.webassets-cache
+bazel-*
 
-# Scrapy stuff:
-.scrapy
+Package Managers
 
-# Sphinx documentation
-docs/_build/
+vcpkg_installed/
+conanbuildinfo.*
+conaninfo.txt
+conan.lock
+graph_info.json
+CMakeUserPresets.json
 
-# PyBuilder
-.pybuilder/
-target/
+=============================================================================
 
-# Jupyter Notebook
-.ipynb_checkpoints
+GPU, CUDA, & AI Hardware Acceleration (NVIDIA, TensorRT, ROCm)
 
-# IPython
-profile_default/
-ipython_config.py
+=============================================================================
 
-# pyenv
-#   For a library or package, you might want to ignore these files since the code is
-#   intended to run in multiple environments; otherwise, check them in:
-# .python-version
+CUDA compilation intermediates
 
-# pipenv
-#   According to pypa/pipenv#598, it is recommended to include Pipfile.lock in version control.
-#   However, in case of collaboration, if having platform-specific dependencies or dependencies
-#   having no cross-platform support, pipenv may install dependencies that don't work, or not
-#   install all needed dependencies.
-# Pipfile.lock
+*.cubin
+*.fatbin
+*.ptx
+.cudafe1.
+.cudafe2.
+*.module_id
+*.reg.c
 
-# uv
-#   Similar to Pipfile.lock, it is generally recommended to include uv.lock in version control.
-#   This is especially recommended for binary packages to ensure reproducibility, and is more
-#   commonly ignored for libraries.
-# uv.lock
+TensorRT & Engine plans (Hardware-specific, should not be committed)
 
-# poetry
-#   Similar to Pipfile.lock, it is generally recommended to include poetry.lock in version control.
-#   This is especially recommended for binary packages to ensure reproducibility, and is more
-#   commonly ignored for libraries.
-#   https://python-poetry.org/docs/basic-usage/#commit-your-poetrylock-file-to-version-control
-# poetry.lock
-# poetry.toml
+*.engine
+*.plan
+*.trt
 
-# pdm
-#   Similar to Pipfile.lock, it is generally recommended to include pdm.lock in version control.
-#   pdm recommends including project-wide configuration in pdm.toml, but excluding .pdm-python.
-#   https://pdm-project.org/en/latest/usage/project/#working-with-version-control
-# pdm.lock
-# pdm.toml
-.pdm-python
-.pdm-build/
+Profiling & Debugging (Nsight, nvprof, Valgrind, perf)
 
-# pixi
-#   Similar to Pipfile.lock, it is generally recommended to include pixi.lock in version control.
-# pixi.lock
-#   Pixi creates a virtual environment in the .pixi directory, just like venv module creates one
-#   in the .venv directory. It is recommended not to include this directory in version control.
-.pixi/*
-!.pixi/config.toml
+*.qdrep
+.nsys-rep
+.ncu-rep
+.nvvp
+perf.data
+callgrind.out.
+vgcore.
 
-# PEP 582; used by e.g. github.com/David-OConnor/pyflow and github.com/pdm-project/pdm
-__pypackages__/
+=============================================================================
 
-# Celery stuff
-celerybeat-schedule*
-celerybeat.pid
+AI / ML Model Weights, Checkpoints & Serialization
 
-# Redis
-*.rdb
-*.aof
-*.pid
+=============================================================================
 
-# RabbitMQ
-mnesia/
-rabbitmq/
-rabbitmq-data/
+Model Weights & Formats (Use Git LFS if you actually want to track these)
 
-# ActiveMQ
-activemq-data/
+*.onnx
+*.pt
+*.pth
+*.TorchScript
+*.bin
+*.safetensors
+*.gguf
+*.ggml
+*.tflite
+*.pb
+*.h5
+*.hdf5
+*.keras
+*.ckpt
+*.mlmodel
+*.ot
 
-# SageMath parsed files
-*.sage.py
+Checkpoints & Training Outputs
 
-# Environments
-.env
-.envrc
-.venv
+checkpoints/
+models/
+weights/
+saved_models/
+outputs/
+runs/
+wandb/
+mlruns/
+tensorboard_logs/
+events.out.tfevents.*
+
+=============================================================================
+
+Datasets & Data Processing
+
+=============================================================================
+
+data/
+datasets/
+*.csv
+*.tsv
+*.parquet
+*.arrow
+*.feather
+*.tfrecord
+*.idx
+*.npz
+*.npy
+*.pkl
+*.pickle
+
+Archives
+
+*.zip
+*.tar
+*.tar.gz
+*.tgz
+*.7z
+*.bz2
+
+=============================================================================
+
+Python Interop (Pybind11, Cython, Training Scripts)
+
+=============================================================================
+
+pycache/
+*.py[cod]
+*$py.class
+.Python
 env/
 venv/
-ENV/
-env.bak/
-venv.bak/
+.venv/
+*.egg-info/
+.eggs/
+.ipynb_checkpoints/
 
-# Spyder project settings
-.spyderproject
-.spyproject
+=============================================================================
 
-# Rope project settings
-.ropeproject
+IDEs, Editors & OS Files
 
-# mkdocs/Zensical documentation
-/site
+=============================================================================
 
-# mypy
-.mypy_cache/
-.dmypy.json
-dmypy.json
+VS Code & Cursor
 
-# Pyre type checker
-.pyre/
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+.history/
 
-# pytype static type analyzer
-.pytype/
+CLion / JetBrains
 
-# Cython debug symbols
-cython_debug/
+.idea/
 
-# PyCharm
-#   JetBrains specific template is maintained in a separate JetBrains.gitignore that can
-#   be found at https://github.com/github/gitignore/blob/main/Global/JetBrains.gitignore
-#   and can be added to the global gitignore or merged into this file.  For a more nuclear
-#   option (not recommended) you can uncomment the following to ignore the entire idea folder.
-# .idea/
+Visual Studio
 
-# Abstra
-#   Abstra is an AI-powered process automation framework.
-#   Ignore directories containing user credentials, local state, and settings.
-#   Learn more at https://abstra.io/docs
-.abstra/
+.vs/
+*.sln.docstates
+*.suo
+*.user
+*.userosscache
 
-# Visual Studio Code
-#   Visual Studio Code specific template is maintained in a separate VisualStudioCode.gitignore that
-#   can be found at https://github.com/github/gitignore/blob/main/Global/VisualStudioCode.gitignore
-#   and can be added to the global gitignore or merged into this file. However, if you prefer, you
-#   could uncomment the following to ignore the entire vscode folder
-# .vscode/
-# Temporary file for partial code execution
-tempCodeRunnerFile.py
+Clangd / Language Servers
 
-# Ruff stuff:
-.ruff_cache/
+.cache/
+.clangd/
 
-# PyPI configuration file
-.pypirc
+macOS / Linux / Windows
 
-# Marimo
-marimo/_static/
-marimo/_lsp/
-__marimo__/
-
-# Streamlit
-.streamlit/secrets.toml
+.DS_Store
+Thumbs.db
+*~
+*.swp
+*.swo
+.env
+.env.local

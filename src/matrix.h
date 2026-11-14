@@ -8,23 +8,41 @@
 #include <vector>
 #include <functional>
 #include <stdexcept> // Required for std::invalid_argument
+#include <initializer_list>
 
 class Matrix {
 private:
     size_t rows_, cols_;
     std::vector<double> data_;
 
+    // Private helper declarations: only Matrix methods (and friends)
+    double multiplyRowByCol(const Matrix& other, size_t row, size_t col) const;
+
 public:
     // 1. Constructor - Using Member Initializer List
     Matrix(size_t rows, size_t cols, double init_val = 0.0)
-        : rows_(rows), cols_(cols), data_(rows * cols, init_val) {}
+        : rows_(rows), cols_(cols), data_(rows * cols, init_val) {
+        if (rows <= 0 || cols <= 0) {
+            throw std::invalid_argument("Matrix dimensions must be greater than 0.");
+        }
+    }
 
     // 2. Accessors & Indexing (Short inline methods can stay in the header)
     // Mutable version: allows m(0, 1) = 5.0;
-    double& operator()(size_t r, size_t c) { return data_[r * cols_ + c]; }
+    double& operator()(size_t r, size_t c) { 
+        if (r >= rows_ || c >= cols_) {
+            throw std::out_of_range("Matrix index out of bounds.");
+        }
+        return data_[r * cols_ + c]; 
+    }
     
     // Const version: allows reading from a const Matrix reference
-    const double& operator()(size_t r, size_t c) const { return data_[r * cols_ + c]; }
+    const double& operator()(size_t r, size_t c) const { 
+        if (r >= rows_ || c >= cols_) {
+            throw std::out_of_range("Matrix index out of bounds.");
+        }
+        return data_[r * cols_ + c]; 
+    }
 
     size_t rows() const { return rows_; }
     size_t cols() const { return cols_; }

@@ -2,16 +2,51 @@
 #include<iostream>
 
 int main() {
+    // Basic Functions
     Matrix matrix_one(3,3,0);
     Matrix matrix_two(3,3,1);
     Matrix matrix_three(3,3,2);
 
     Matrix result_add = matrix_two + matrix_three;
     matrix_one(0, 0) = 1;
-    matrix_one(1,1) = 1;
-    matrix_one(2,2) = 1;
+    matrix_one(1, 1) = 1;
+    matrix_one(2, 2) = 1;
     
     std::cout << "Addition: " << result_add << "\n";
     std::cout << "Mutable: " << matrix_one << "\n";
+    std::cout << "Subtraction: " << matrix_one - matrix_three << "\n";
 
+    // Matrix Multiplication
+    Matrix matrix_2x3(2,3,0);
+    matrix_2x3(0, 0) = 1;
+    matrix_2x3(0, 1) = 2;
+    matrix_2x3(0, 2) = 3;
+    matrix_2x3(1, 0) = 4;
+    matrix_2x3(1, 1) = 5;
+    matrix_2x3(1, 2) = 6;
+
+    Matrix matrix_3x1(3,1,0);
+    matrix_3x1(0, 0) = 7;
+    matrix_3x1(1, 0) = 8;
+    matrix_3x1(2, 0) = 9;
+
+    std::cout << "Matrix Multiplication of: " << matrix_2x3 << "\n\n  by  \n\n" << matrix_3x1 << "\n";
+    std::cout << "Results in: " << matrix_2x3 * matrix_3x1 << "\n"; 
+
+
+    // Matrix other_3x1(3,1,1);
+
+    // std::cout << "Matrix Multiplication of: " << matrix_3x1 << "\n\n  by  \n\n" << other_3x1 << "\n";
+    // std::cout << "Results in: " << matrix_3x1 * other_3x1 << "\n"; 
+
+
+    Matrix row_vector_1x3(1,3,1);
+
+    std::cout << "Matrix Multiplication of: " << matrix_3x1 << "\n\n  by  \n\n" << row_vector_1x3 << "\n";
+    std::cout << "Results in: " << matrix_3x1 * row_vector_1x3 << "\n"; 
+
+    std::cout << "Matrix Multiplication of: " << row_vector_1x3 << "\n\n  by  \n\n" << matrix_3x1 << "\n";
+    std::cout << "Results in: " << row_vector_1x3 * matrix_3x1 << "\n"; 
+
+    return 0;
 }
