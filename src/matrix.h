@@ -9,6 +9,7 @@
 #include <functional>
 #include <stdexcept> // Required for std::invalid_argument
 #include <initializer_list>
+#include <cmath>
 
 class Matrix {
 private:
@@ -17,6 +18,7 @@ private:
 
     // Private helper declarations: only Matrix methods (and friends)
     double multiplyRowByCol(const Matrix& other, size_t row, size_t col) const;
+    Matrix submatrix(size_t remove_row, size_t remove_col) const;
 
 public:
     // 1. Constructor - Using Member Initializer List
@@ -50,6 +52,7 @@ public:
 
     size_t rows() const { return rows_; }
     size_t cols() const { return cols_; }
+    size_t size() const { return rows_ * cols_;}
 
     // 3. Arithmetic Operator Declarations (Implemented in matrix.cpp)
     Matrix operator+(const Matrix& other) const;
@@ -70,6 +73,10 @@ public:
     Matrix hadamard(const Matrix& other) const; // Element-wise multiplication (crucial for backprop!)
     Matrix cross(const Matrix& other) const;  // 3D Vector cross product (for 3x1 or 1x3 matrices)
     Matrix apply(std::function<double(double)> func) const; // Apply an activation function (like ReLU or Sigmoid) to every element
+
+    // 6. Determinant
+    double det() const;
+
 };
 
 #endif
