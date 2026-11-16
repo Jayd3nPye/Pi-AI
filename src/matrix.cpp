@@ -24,6 +24,13 @@ double Matrix::multiplyRowByCol(const Matrix& other, size_t row, size_t col) con
 }
 
 Matrix Matrix::submatrix(size_t remove_row, size_t remove_col) const {
+    if (rows_ <= 1 || cols_ <= 1) {
+        throw std::invalid_argument("Matrix must be at least 2x2 to form a submatrix.");
+    }
+    if (remove_row >= rows_ || remove_col >= cols_) {
+        throw std::out_of_range("Row or column to remove is out of bounds.");
+    }
+
     Matrix submatrix((*this).rows()-1, (*this).cols()-1);
     size_t dest_row, dest_col;
 
@@ -86,10 +93,9 @@ Matrix Matrix::operator+(const Matrix& other) const {
 
     Matrix result(rows_, cols_);
 
-    for (size_t i=0; i < rows_; i++) {
-        for (size_t j=0; j < cols_; j++) {
-            result(i, j) = (*this)(i,j) + other(i,j);
-        }
+    size_t n = (*this).size();
+    for (size_t idx=0; idx < n; idx++) {
+        result.data_[idx] = data_[idx] + other.data_[idx];
     }
 
     return result;
@@ -103,10 +109,9 @@ Matrix Matrix::operator-(const Matrix& other) const {
 
     Matrix result(rows_, cols_);
 
-    for (size_t i=0; i < rows_; i++) {
-        for (size_t j=0; j < cols_; j++) {
-            result(i, j) = (*this)(i,j) - other(i,j);
-        }
+    size_t n = (*this).size();
+    for (size_t idx=0; idx < n; idx++) {
+        result.data_[idx] = data_[idx] - other.data_[idx];
     }
 
     return result;
@@ -136,10 +141,9 @@ Matrix Matrix::operator*(const Matrix& other) const {
 Matrix Matrix::operator*(double scalar) const {
     Matrix result((*this).rows(), (*this).cols());
 
-    for (size_t i=0; i < (*this).rows(); i++) {
-        for (size_t j=0; j < (*this).cols(); j++) {
-            result(i,j) = scalar * (*this)(i,j);
-        }
+    size_t n = (*this).size();
+    for (size_t idx=0; idx < n; idx++) {
+        result.data_[idx] = data_[idx] * scalar;
     }
 
     return result;
@@ -166,12 +170,11 @@ Matrix Matrix::hadamard(const Matrix& other) const {
         throw std::invalid_argument("Matrix dimensions must match for hadamard product.");
     }
 
-    Matrix result((*this).rows(), (*this).cols());
+    Matrix result(rows_, cols_);
 
-    for (size_t i=0; i < (*this).rows(); i++) {
-        for (size_t j=0; j < (*this).cols(); j++) {
-            result(i, j) = (*this)(i,j) * other(i,j);
-        }
+    size_t n = (*this).size();
+    for (size_t idx=0; idx < n; idx++) {
+        result.data_[idx] = data_[idx] * other.data_[idx];
     }
 
     return result;
@@ -180,11 +183,22 @@ Matrix Matrix::hadamard(const Matrix& other) const {
 // 3D Vector Cross Product - Both vectors must either be 3x1 or 1x3
 Matrix Matrix::cross(const Matrix& other) const {
     // Check if 3 element vector
-    if ((*this).size() > 3 || other.size() > 3) {
+    if ((*this).size() != 3 || other.size() != 3) {
         throw std::invalid_argument("Matrices must be 3D Vectors.");
     }
 
-    Matrix result(1, 3);
+    Matrix cofactor_m = {
+            {0.0, data_[0], other.data_[0]}, 
+            {0.0, data_[1], other.data_[1]},
+            {0.0, data_[2], other.data_[2]}
+        };
+
+    Matrix result(rows_, cols_); // Preserve 3x1 or 1x3 shape
+    double sign = 1.0;
+    for (int i=0; i < 3; i++) {
+        result.data_[i] = sign * cofactor_m.submatrix(i, 0).det();
+        sign = -sign; // Swap between 1.0 and -1.0 each iteration
+    }
 
     return result;
 }
@@ -205,9 +219,14 @@ double Matrix::det() const {
     }
 
     // Cofactor expand along first col
+    double sign = 1.0;
     for (size_t i=0; i < (*this).rows(); i++) {
-        const Matrix& reduced_matrix = (*this).submatrix(i, 0); // Removing row i and col 0
-        det += std::pow(-1, i + 0) * (*this)(i, 0) * reduced_matrix.det();
+        double element = (*this)(i, 0);
+        if (element != 0.0) { // change to det is 0 if element is 0
+            const Matrix& reduced_matrix = (*this).submatrix(i, 0); // Removing row i and col 0
+            det += sign * (*this)(i, 0) * reduced_matrix.det();
+        }
+        sign = -sign; // Swap between 1.0 and -1.0 each iteration
     }
 
     return det;
@@ -238,13 +257,5 @@ std::ostream& operator<<(std::ostream& os, const Matrix& m) {
 }
 
 Matrix operator*(double scalar, const Matrix& m) {
-    Matrix result(m.rows(), m.cols());
-
-    for (size_t i=0; i < m.rows(); i++) {
-        for (size_t j=0; j < m.cols(); j++) {
-            result(i,j) = scalar * m(i,j);
-        }
-    }
-
-    return result;
+    return m * scalar; // scalar * m = m * scalar so just use member method
 }

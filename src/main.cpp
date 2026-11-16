@@ -80,6 +80,12 @@ int main() {
     std::cout << "Det of " << det_2x2 << " is " << det_2x2.det() << "\n";
     std::cout << "Det of " << det_3x3 << " is " << det_3x3.det() << "\n";
 
+    Matrix cross1_3x1 = {{3}, {-3}, {1}};
+    Matrix cross2_3x1 = {{4}, {9}, {2}};
+
+    std::cout << "Cross product of: " << cross1_3x1 << "\n  by  \n" << cross2_3x1 << "\n";
+    std::cout << "Results in: " << cross1_3x1.cross(cross2_3x1) << "\n"; 
+
 
     return 0;
 }
