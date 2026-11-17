@@ -1,4 +1,5 @@
 #include "matrix.h"
+#include "activation.h"
 #include<iostream>
 
 int main() {
@@ -34,12 +35,6 @@ int main() {
     std::cout << "Results in: " << matrix_2x3 * matrix_3x1 << "\n"; 
 
 
-    // Matrix other_3x1(3,1,1);
-
-    // std::cout << "Matrix Multiplication of: " << matrix_3x1 << "\n\n  by  \n\n" << other_3x1 << "\n";
-    // std::cout << "Results in: " << matrix_3x1 * other_3x1 << "\n"; 
-
-
     Matrix row_vector_1x3(1,3,1);
 
     std::cout << "Matrix Multiplication of: " << matrix_3x1 << "\n  by  \n" << row_vector_1x3 << "\n";
@@ -49,22 +44,22 @@ int main() {
     std::cout << "Results in: " << row_vector_1x3 * matrix_3x1 << "\n"; 
 
 
-    Matrix matrix_4x4 = {{1, 2, 3, 4}, {5, 6, 7, 8}, {9, 10, 11, 12}, {13, 14, 15, 16}};
-    std::cout << "Nested Initializer Lists: " << matrix_4x4 << "\n";
+    // Matrix matrix_4x4 = {{1, 2, 3, 4}, {5, 6, 7, 8}, {9, 10, 11, 12}, {13, 14, 15, 16}};
+    // std::cout << "Nested Initializer Lists: " << matrix_4x4 << "\n";
 
-    std::cout << "Original: " << "2 times " << matrix_4x4 << "\n";
-    std::cout << "Resulting scalar Multiplication LHS: " << 2 * matrix_4x4 << "\n";
-    std::cout << "Resulting scalar Multiplication RHS: " << matrix_4x4 * 2 << "\n";
+    // std::cout << "Original: " << "2 times " << matrix_4x4 << "\n";
+    // std::cout << "Resulting scalar Multiplication LHS: " << 2 * matrix_4x4 << "\n";
+    // std::cout << "Resulting scalar Multiplication RHS: " << matrix_4x4 * 2 << "\n";
 
 
-    Matrix matrix_3x2 = {{1, 2}, {3, 4}, {5, 6}};
-    Matrix matrix_3x3 = {{1, 1, 1}, {2, 2, 2}, {3, 3, 3}};
+    // Matrix matrix_3x2 = {{1, 2}, {3, 4}, {5, 6}};
+    // Matrix matrix_3x3 = {{1, 1, 1}, {2, 2, 2}, {3, 3, 3}};
 
-    std::cout << "Original: " << matrix_3x2;
-    std::cout << "Transpose: " << matrix_3x2.transpose() << "\n";
+    // std::cout << "Original: " << matrix_3x2;
+    // std::cout << "Transpose: " << matrix_3x2.transpose() << "\n";
 
-    std::cout << "Original: " << matrix_3x3;
-    std::cout << "Transpose: " << matrix_3x3.transpose() << "\n";
+    // std::cout << "Original: " << matrix_3x3;
+    // std::cout << "Transpose: " << matrix_3x3.transpose() << "\n";
 
 
     Matrix cube_4x4 = {{1, 1, 1, 1}, {2, 2, 2, 2}, {4, 4, 4, 4}, {8, 8, 8, 8}};
@@ -85,6 +80,14 @@ int main() {
 
     std::cout << "Cross product of: " << cross1_3x1 << "\n  by  \n" << cross2_3x1 << "\n";
     std::cout << "Results in: " << cross1_3x1.cross(cross2_3x1) << "\n"; 
+
+    Matrix rand_4x4(4, 4, -1, 1);
+    Matrix rand_3x3(4, 4, -100, 100);
+
+    std::cout << "Random 4x4: " << rand_4x4 << "\n";
+
+    std::cout << "Random 3x3: " << rand_3x3 << "\n";
+    std::cout << "Sigmoid Applied: " << rand_3x3.apply(sigmoid) << "\n";
 
 
     return 0;

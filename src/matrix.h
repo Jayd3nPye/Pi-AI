@@ -10,6 +10,7 @@
 #include <stdexcept> // Required for std::invalid_argument
 #include <initializer_list>
 #include <cmath>
+#include <random>
 
 class Matrix {
 private:
@@ -32,6 +33,10 @@ public:
     // Constructor by nested initializer lists
     // e.g {{1, 0}, {0, 1}} creates the matrix [ 1, 0; 0, 1]
     Matrix(std::initializer_list<std::initializer_list<double>> init);
+
+    // Randomizer Matrix Constructor
+    Matrix(size_t rows, size_t cols, double min_val, double max_val);
+
 
     // 2. Accessors & Indexing (Short inline methods can stay in the header)
     // Mutable version: allows m(0, 1) = 5.0;

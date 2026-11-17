@@ -31,17 +31,17 @@ Matrix Matrix::submatrix(size_t remove_row, size_t remove_col) const {
         throw std::out_of_range("Row or column to remove is out of bounds.");
     }
 
-    Matrix submatrix((*this).rows()-1, (*this).cols()-1);
+    Matrix submatrix(rows()-1, cols()-1);
     size_t dest_row, dest_col;
 
     dest_row = 0;
-    for (size_t i=0; i < (*this).rows(); i++) {
+    for (size_t i=0; i < rows(); i++) {
         if (i == remove_row) {
             continue; // Skip Row
         }
         
         dest_col = 0;
-        for (size_t j=0; j < (*this).cols(); j++) {
+        for (size_t j=0; j < cols(); j++) {
             if (j == remove_col) {
                 continue; // Skip Col
             }
@@ -85,6 +85,33 @@ Matrix::Matrix(std::initializer_list<std::initializer_list<double>> init) {
     }
 }
 
+// Randomizer Matrix Constructor
+Matrix::Matrix(size_t rows, size_t cols, double min_val, double max_val) {
+    if (rows <= 0 || cols <= 0) {
+        throw std::invalid_argument("Matrix dimensions must be greater than 0.");
+    }
+    
+    if (min_val >= max_val) {
+        throw std::invalid_argument("Min value must be less than max value.");
+    }
+
+    rows_ = rows;
+    cols_ = cols;
+
+    // Reserves space for rows_ * cols_ doubles by pre-allocating the memory
+    data_.reserve(rows_ * cols_);
+    
+    std::random_device rd; // Will be used to obtain a seed for the random number engine
+    std::mt19937 gen(rd()); // Standard mersenne_twister_engine seeded with rd()
+    std::uniform_real_distribution dis(min_val, max_val);
+
+    for (size_t i=0; i < size(); i++) {
+        data_.push_back(dis(gen));
+    }
+
+}
+
+
 // Matrix addition
 Matrix Matrix::operator+(const Matrix& other) const {
     if (rows_ != other.rows_ || cols_ != other.cols_) {
@@ -93,7 +120,7 @@ Matrix Matrix::operator+(const Matrix& other) const {
 
     Matrix result(rows_, cols_);
 
-    size_t n = (*this).size();
+    size_t n = size();
     for (size_t idx=0; idx < n; idx++) {
         result.data_[idx] = data_[idx] + other.data_[idx];
     }
@@ -109,7 +136,7 @@ Matrix Matrix::operator-(const Matrix& other) const {
 
     Matrix result(rows_, cols_);
 
-    size_t n = (*this).size();
+    size_t n = size();
     for (size_t idx=0; idx < n; idx++) {
         result.data_[idx] = data_[idx] - other.data_[idx];
     }
@@ -139,9 +166,9 @@ Matrix Matrix::operator*(const Matrix& other) const {
 
 // Scalar Multiplication: Matrix * n
 Matrix Matrix::operator*(double scalar) const {
-    Matrix result((*this).rows(), (*this).cols());
+    Matrix result(rows(), cols());
 
-    size_t n = (*this).size();
+    size_t n = size();
     for (size_t idx=0; idx < n; idx++) {
         result.data_[idx] = data_[idx] * scalar;
     }
@@ -151,10 +178,10 @@ Matrix Matrix::operator*(double scalar) const {
 
 // Transpose
 Matrix Matrix::transpose() const {
-    Matrix result((*this).cols(), (*this).rows()); // Swaps rows with cols
+    Matrix result(cols(), rows()); // Swaps rows with cols
 
-    for (size_t i=0; i < (*this).rows(); i++) {
-        for (size_t j=0; j < (*this).cols(); j++) {
+    for (size_t i=0; i < rows(); i++) {
+        for (size_t j=0; j < cols(); j++) {
             result(j, i) = (*this)(i,j);
         }
     }
@@ -166,13 +193,13 @@ Matrix Matrix::transpose() const {
 
 // Element-wise multiplication
 Matrix Matrix::hadamard(const Matrix& other) const {
-    if ((*this).rows() != other.rows() || (*this).cols() != other.cols()) {
+    if (rows() != other.rows() || cols() != other.cols()) {
         throw std::invalid_argument("Matrix dimensions must match for hadamard product.");
     }
 
     Matrix result(rows_, cols_);
 
-    size_t n = (*this).size();
+    size_t n = size();
     for (size_t idx=0; idx < n; idx++) {
         result.data_[idx] = data_[idx] * other.data_[idx];
     }
@@ -183,7 +210,7 @@ Matrix Matrix::hadamard(const Matrix& other) const {
 // 3D Vector Cross Product - Both vectors must either be 3x1 or 1x3
 Matrix Matrix::cross(const Matrix& other) const {
     // Check if 3 element vector
-    if ((*this).size() != 3 || other.size() != 3) {
+    if (size() != 3 || other.size() != 3) {
         throw std::invalid_argument("Matrices must be 3D Vectors.");
     }
 
@@ -195,9 +222,19 @@ Matrix Matrix::cross(const Matrix& other) const {
 
     Matrix result(rows_, cols_); // Preserve 3x1 or 1x3 shape
     double sign = 1.0;
-    for (int i=0; i < 3; i++) {
+    for (size_t i=0; i < 3; i++) {
         result.data_[i] = sign * cofactor_m.submatrix(i, 0).det();
         sign = -sign; // Swap between 1.0 and -1.0 each iteration
+    }
+
+    return result;
+}
+
+Matrix Matrix::apply(std::function<double(double)> func) const {
+    Matrix result(rows_, cols_);
+
+    for (size_t i=0; i < size(); i++) {
+        result.data_[i] = func(data_[i]);
     }
 
     return result;
@@ -207,20 +244,20 @@ Matrix Matrix::cross(const Matrix& other) const {
 // Calculating the determinant of a matrix using cofactor expansion
 double Matrix::det() const {
     double det = 0;
-    if ((*this).rows() != (*this).cols()) {
+    if (rows() != cols()) {
         throw std::invalid_argument("Matrix must be a square matrix.");
     }
 
-    if ((*this).rows() == 1) {
+    if (rows() == 1) {
         return (*this)(0, 0); // One element matrix det is the value itself
-    } else if ((*this).rows() == 2) {
+    } else if (rows() == 2) {
         // 2x2 Matrix det of [a b; c d] = ad - bc
         return (*this)(0, 0) * (*this)(1, 1) - (*this)(0, 1) * (*this)(1, 0);
     }
 
     // Cofactor expand along first col
     double sign = 1.0;
-    for (size_t i=0; i < (*this).rows(); i++) {
+    for (size_t i=0; i < rows(); i++) {
         double element = (*this)(i, 0);
         if (element != 0.0) { // change to det is 0 if element is 0
             const Matrix& reduced_matrix = (*this).submatrix(i, 0); // Removing row i and col 0
