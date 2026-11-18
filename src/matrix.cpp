@@ -1,9 +1,9 @@
 // IMPLEMENTATION FILE - For matrix.h
 #include "matrix.h"
 
-// --------------------------------------
-// Member function: needs Matrix:: prefix
-// --------------------------------------
+// -----------------------------------
+// Member function: needs class prefix
+// -----------------------------------
 
 // -----------------
 // Private Functions
@@ -269,9 +269,9 @@ double Matrix::det() const {
     return det;
 }   
 
-// -------------------------------------------------------------
-// Friend function: NOT a member function, so no Matrix:: prefix
-// -------------------------------------------------------------
+// ----------------------------------------------------------
+// Friend function: NOT a member function, so no class prefix
+// ----------------------------------------------------------
 
 std::ostream& operator<<(std::ostream& os, const Matrix& m) {
     os << "\n[ ";
