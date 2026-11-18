@@ -10,8 +10,8 @@ size_t validate_dims(size_t num_inputs, size_t num_neurons) {
 }
 
 
-Layer::Layer(size_t num_neurons, size_t num_inputs)
-    : m_z(validate_dims(num_neurons, num_inputs), 1),
+Layer::Layer(size_t num_inputs, size_t num_neurons)
+    : m_z(validate_dims(num_inputs, num_neurons), 1),
       m_a(num_neurons, 1),
       m_weights(num_neurons, num_inputs, -0.1, 0.1),
       m_biases(num_neurons, 1, -0.1, 0.1)
@@ -21,7 +21,7 @@ Layer::Layer(size_t num_neurons, size_t num_inputs)
 
 // Foward Propogation using Z = W * X_{in} + B and applies sigmoid
 void Layer::forward(const Matrix& input) {
-    m_z = (m_weights * input + m_biases)
+    m_z = (m_weights * input + m_biases);
     m_a = m_z.apply(&sigmoid);
 }
 
@@ -37,10 +37,13 @@ Matrix Layer::backward(const Matrix& output_error, const Matrix& prev_layer_acti
     Matrix prev_layer_error = m_weights.transpose() * delta;
 
     // An equation for the rate of change of the cost with respect to any bias/weight in the network
-    Matrix dw = prev_layer_activations * delta; // (∂C)/(∂w^(l)_{jk}) = (a^(l−1)_{k}) * δ^(l)_{j} = a_{in} * δ_{out}
+    // Ensure dw is num_neurons * num_inputs (r * c) so dimensions align in matrix subtraction
+    Matrix dw = delta * prev_layer_activations.transpose(); // (∂C)/(∂w^(l)_{jk}) = (a^(l−1)_{k}) * δ^(l)_{j} = a_{in} * δ_{out}
     Matrix db = delta; // (∂C)/(∂b^(l)_{j}) = δ^(l)_{j}
 
     // Update weights and biases
     m_weights = m_weights - learning_rate * dw;
     m_biases = m_biases - learning_rate * db;
+
+    return prev_layer_error;
 }

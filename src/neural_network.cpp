@@ -76,8 +76,21 @@ void NeuralNetwork::train(const Matrix& input_data, const Matrix& target) {
     // What the Neural Network believes the output is
     Matrix prediction = predict(input_data);
 
-    // How far off it is relative to the activation layer aL
+    // Output layer error relative to actual output (target)
     Matrix error = prediction - target;
+
+    size_t l = m_activation_layers.size() - 1; // Number of layers exc. Input layer
+    bool more_layers = true;
+
+    while (more_layers) {
+        if (l == 0) {
+            error = m_activation_layers[l].backward(error, m_input_layer, m_learning_rate);
+            more_layers = false;
+        } else {
+            error = m_activation_layers[l].backward(error, m_activation_layers[l-1].activation_values(), m_learning_rate);
+            l--;
+        }
+    }
 
 }
 
