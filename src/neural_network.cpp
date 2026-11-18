@@ -76,8 +76,8 @@ void NeuralNetwork::train(const Matrix& input_data, const Matrix& target) {
     // What the Neural Network believes the output is
     Matrix prediction = predict(input_data);
 
-    // The cost function - How far off it is
-    Matrix cost = prediction - target;
+    // How far off it is relative to the activation layer aL
+    Matrix error = prediction - target;
 
 }
 
