@@ -10,89 +10,43 @@
 #include <sstream>
 #include <fstream>
 
-// TEMP
-// ------------------------------------------------------------------------
-#include <windows.h>
+// Using SFML libraries
+#include <SFML/Graphics.hpp>
+#include <cstdint> // For std::uint8_t (0-255 color values)
 
-// Global pointer to the image currently being displayed
-static const Matrix* g_current_img = nullptr;
+void show_image_window(const Matrix& img_28x28, size_t predicted, int expected) {
+    std::string title = "Predicted: " + std::to_string(predicted) + " | " + "Expected: " + std::to_string(expected);
+    sf::RenderWindow window(sf::VideoMode({280, 280}), title);
 
-LRESULT CALLBACK WindowProc(HWND hwnd, UINT uMsg, WPARAM wParam, LPARAM lParam) {
-    if (uMsg == WM_KEYDOWN && (wParam == VK_ESCAPE || wParam == VK_SPACE || wParam == VK_RETURN)) {
-        DestroyWindow(hwnd); // Press Space, Enter, or Esc to move to the next image
-        return 0;
-    }
-    if (uMsg == WM_PAINT) {
-        PAINTSTRUCT ps;
-        HDC hdc = BeginPaint(hwnd, &ps);
-
-        if (g_current_img) {
-            const int scale = 10; // Scale 28x28 -> 280x280 pixels
-            for (size_t r = 0; r < g_current_img->rows(); r++) {
-                for (size_t c = 0; c < g_current_img->cols(); c++) {
-                    int gray = static_cast<int>((*g_current_img)(r, c) * 255.0);
-                    HBRUSH brush = CreateSolidBrush(RGB(gray, gray, gray));
-                    RECT rect = {
-                        static_cast<LONG>(c * scale),
-                        static_cast<LONG>(r * scale),
-                        static_cast<LONG>((c + 1) * scale),
-                        static_cast<LONG>((r + 1) * scale)
-                    };
-                    FillRect(hdc, &rect, brush);
-                    DeleteObject(brush);
+    while (window.isOpen()) {
+        // Close Window on key press / clicking X on Window GUI
+        while (const std::optional event = window.pollEvent()) {
+            if (event->is<sf::Event::Closed>()) {
+                window.close();
+            } else if (const auto* keyPressed = event->getIf<sf::Event::KeyPressed>()) { // get key
+                window.close();
+                if (keyPressed->code == sf::Keyboard::Key::Escape) {
+                    std::exit(0); // Quit program
                 }
             }
         }
-        EndPaint(hwnd, &ps);
-        return 0;
+
+        window.clear();
+
+        // Draw each pixel
+        sf::RectangleShape pixel({10.0f, 10.0f});
+        for (size_t r=0; r < 28; r++) {
+            for (size_t c=0; c < 28; c++) {
+                std::uint8_t gray = static_cast<std::uint8_t>(img_28x28(r, c) * 255.0);
+                pixel.setFillColor(sf::Color(gray, gray, gray));
+                pixel.setPosition({c * 10.0f, r * 10.0f}); // x-axis = column, y-axis = row
+                window.draw(pixel);
+            }
+        }
+
+        window.display();
     }
-    if (uMsg == WM_DESTROY) {
-        PostQuitMessage(0);
-        return 0;
-    }
-    return DefWindowProcA(hwnd, uMsg, wParam, lParam);
 }
-
-void show_image_window(const Matrix& img_28x28, size_t predicted, int expected) {
-    static bool registered = false;
-    const char* CLASS_NAME = "MnistViewerWindow";
-
-    if (!registered) {
-        WNDCLASSA wc = {};
-        wc.lpfnWndProc = WindowProc;
-        wc.hInstance = GetModuleHandleA(NULL);
-        wc.lpszClassName = CLASS_NAME;
-        wc.hCursor = LoadCursorA(NULL, IDC_ARROW);
-        RegisterClassA(&wc);
-        registered = true;
-    }
-
-    g_current_img = &img_28x28;
-
-    std::string title = "Pred: " + std::to_string(predicted) +
-                        " | Actual: " + std::to_string(expected) +
-                        " (Press Space or Close)";
-
-    RECT wr = {0, 0, 280, 280};
-    AdjustWindowRect(&wr, WS_OVERLAPPEDWINDOW, FALSE);
-
-    HWND hwnd = CreateWindowExA(
-        0, CLASS_NAME, title.c_str(),
-        WS_OVERLAPPED | WS_CAPTION | WS_SYSMENU | WS_VISIBLE,
-        CW_USEDEFAULT, CW_USEDEFAULT,
-        wr.right - wr.left, wr.bottom - wr.top,
-        NULL, NULL, GetModuleHandleA(NULL), NULL
-    );
-
-    MSG msg = {};
-    while (GetMessageA(&msg, NULL, 0, 0) > 0) {
-        TranslateMessage(&msg);
-        DispatchMessageA(&msg);
-    }
-
-    g_current_img = nullptr;
-}
-// ------------------------------------------------------------------------
 
 
 struct MnistData {
