@@ -11,6 +11,7 @@
 #include <initializer_list>
 #include <cmath>
 #include <random>
+#include <algorithm>
 
 class Matrix {
 private:
@@ -81,6 +82,9 @@ public:
 
     // 6. Determinant
     double det() const;
+
+    // 7. Maximum value index
+    size_t argmax() const;
 
 };
 

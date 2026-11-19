@@ -269,6 +269,23 @@ double Matrix::det() const {
     return det;
 }   
 
+size_t Matrix::argmax() const {
+    if (size() == 0) {
+        throw std::invalid_argument("Matrix must have values.");
+    }
+
+    size_t max_index = 0; // Assume first value is max
+
+    for (size_t i=1; i < size(); i++) {
+        if (data_[i] > data_[max_index]) {
+            max_index = i;
+        }
+    }
+
+    return max_index;
+}
+
+
 // ----------------------------------------------------------
 // Friend function: NOT a member function, so no class prefix
 // ----------------------------------------------------------
